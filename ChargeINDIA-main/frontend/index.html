@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="description" content="ChargeIndia — Find nearby EV charging stations, check live availability, and reserve your charging slot." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <title>ChargeIndia — Find Your Next Charge</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('chargeindia_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F8FAFC] antialiased overflow-x-hidden selection:bg-emerald-200 dark:selection:bg-emerald-900 selection:text-emerald-950 dark:selection:text-emerald-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+        window.addEventListener('load', () => {
+          if (isLocalhost) {
+            navigator.serviceWorker.getRegistrations().then((regs) => {
+              regs.forEach((reg) => reg.unregister());
+            });
+            if ('caches' in window) {
+              caches.keys().then((keys) => {
+                keys.forEach((key) => {
+                  if (key.startsWith('chargeindia-')) caches.delete(key);
+                });
+              });
+            }
+          } else {
+            navigator.serviceWorker.register('/sw.js').catch((err) => console.log('SW registration skipped', err));
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

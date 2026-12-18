@@ -1,0 +1,16 @@
+{
+  "short_name": "ChargeIndia",
+  "name": "ChargeIndia — EV Charging & Range Copilot",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0A0A0F",
+  "theme_color": "#0A0A0F",
+  "display": "standalone",
+  "orientation": "portrait"
+}
